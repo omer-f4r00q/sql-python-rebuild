@@ -63,7 +63,24 @@ sales_date	product_id	sales_quantity	next_day_sales
 2023-08-05	A001	80	70
 */
 
-/*Task1 (hard): Assume you're given a table containing information about Wayfair user transactions for different products.
+/*Task3 (hard): The Bloomberg terminal is the go-to resource for financial professionals, offering convenient access to a wide array of financial datasets.
+ In this SQL interview query for Data Analyst at Bloomberg, you're given the historical data on Google's stock performance.
+Your task is to:
+-Calculate the difference in closing prices between consecutive months.
+-Calculate the difference between the closing price of the current month and the closing price from 3 months prior.*/
+--Solution:
+with monthly_prices as (
+  select date_trunc('month', date) as year_month, avg(close) as monthly_close from stock_prices
+  where ticker = 'GOOG'
+  group by year_month
+  )
+select year_month, monthly_close,
+monthly_close - lag(monthly_close) over(order by year_month) as consecutive_difference,
+monthly_close - lag(monthly_close, 3) over(order by year_month) as three_month_difference
+from monthly_prices
+order by year_month;
+
+/*Task2 (hard): Assume you're given a table containing information about Wayfair user transactions for different products.
  Write a query to calculate the year-on-year growth rate for the total spend of each product, grouping the results by product ID.
 The output should include the year in ascending order, product ID, current year's spend, previous year's spend and year-on-year growth percentage, rounded to 2 decimal places.*/
 --Solution:
