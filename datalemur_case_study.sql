@@ -14,8 +14,8 @@ ROUND((total_unique_orders - (LAG(total_unique_orders) OVER (ORDER BY q_order)))
 FROM quarterly_macros;
 /*
 RESULTS & INSIGHT:
-- Q2 (Prior): 746 orders | 10,000 total items 
-- Q3 (Curr):  782 orders | 10,000 total items
+- Q2 (Prior): 746 orders | 10,000 total items | 13.4 average cart size 
+- Q3 (Curr):  782 orders | 10,000 total items | 12.79 average cart size
 Takeaway: In Q3 we see an increase of 4.826 % in total unique orders. Also since the products are 10,000 in each quarter, the fact that there were 746 orders in Q2 and 782 orders in Q3 means that
 the average cart size dropped from 13.4 to 12.79. This means that while we see an increase in the number of unique orders we also see the average size of the cart is decreasing.
 */
